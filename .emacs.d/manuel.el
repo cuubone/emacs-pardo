@@ -263,3 +263,8 @@
            default-directory)))
     (shell-command cmd)))		
 ; atajos para grabar macros
+;--> guardar credensiales user - tokken local :
+;git config --global credential.helper store
+;--> borrar credensiales para usar otra cuenta : 
+;rm ~/.git-credentials
+;rm ~/.config/git/credentials

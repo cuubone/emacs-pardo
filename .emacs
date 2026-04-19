@@ -627,17 +627,12 @@
 	(cond
 	 ;; Modo navegación: buscar palabra bajo cursor
 	 ((= my-toggle-var 1)
-		(seleccionar-simbolo-actual) 
-		 (setq my-toggle-var 2))
+	    (tab-bar-switch-to-next-tab)
+	 )
+
 	 ((= my-toggle-var 3)
 			 (buscar-palabra-word)
 	 )
-	 ((= my-toggle-var 2)
-		 (progn                          ;; Agregamos progn para agrupar
-			(call-interactively 'other-window) ;; Agregamos la comilla '
-			(deactivate-mark)
-			(setq my-toggle-var 1))
-			(messages-mode my-toggle-var))
 	 ((= my-toggle-var 5)
 		(insert "8"))
 	 ((= my-toggle-var 6)
@@ -677,11 +672,14 @@
 	(interactive)
 	(cond
 	 ((= my-toggle-var 2)
-			 (delete-window)
-			 (setq my-toggle-var 1)
+	     (split-window-below)
+	     (setq my-toggle-var 1)
+	     (messages-mode my-toggle-var)
 	 )
+	 
 	 ((= my-toggle-var 1)
-		(tab-bar-switch-to-next-tab))
+		(seleccionar-simbolo-actual) 
+		 (setq my-toggle-var 2))
 
 	 ((= my-toggle-var 5)
 		(insert "7"))
@@ -767,11 +765,10 @@
 (defun my-b-function ()
 	(interactive)
 	(cond
-	 ((or(= my-toggle-var 7)(= my-toggle-var 6)(= my-toggle-var 1))
-		(setq my-toggle-var 3)
-		(messages-mode my-toggle-var))
 	 ((= my-toggle-var 5)
 		(insert "9"))
+	 ((= my-toggle-var 1)
+	   	    (call-interactively 'other-window))
 	 ((= my-toggle-var 2)
 		(setq my-toggle-var 1)
 		(tab-bar-new-tab)
@@ -854,10 +851,13 @@
 	(interactive)
 	(cond
 	 ;; En cualquier otro modo → inserta un tabulador
-
+	((= my-toggle-var 1)
+	    (tab-bar-close-tab)
+	)
 	((= my-toggle-var 2)
 		(setq my-toggle-var 1)
-		(kill-buffer (current-buffer)))
+		(messages-mode my-toggle-var)
+		(delete-window))
 	 ((= my-toggle-var 4)
 		(insert "\"\"")
 		(backward-char)
